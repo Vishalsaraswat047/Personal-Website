@@ -461,18 +461,42 @@
 }
 .feature-media {
   position: relative;
-  min-height: 460px;
-  background: #0f0f15;
+  min-height: 520px;
+  overflow: hidden;
+  /* soft violet studio glow that blends into the dark panel (no hard seam) */
+  background: radial-gradient(74% 60% at 50% 51%, rgba(88, 66, 196, 0.6) 0%, rgba(44, 33, 104, 0.38) 40%, rgba(12, 12, 16, 0) 76%);
+}
+.feature-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(62% 56% at 50% 47%, transparent 32%, #000 100%);
+  mask-image: radial-gradient(62% 56% at 50% 47%, transparent 32%, #000 100%);
+  pointer-events: none;
+}
+.feature-stage {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 64%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(169, 156, 255, 0.34);
+  box-shadow: 0 0 0 24px rgba(169, 156, 255, 0.04), 0 0 90px 12px rgba(96, 74, 220, 0.34);
+  pointer-events: none;
 }
 .feature-media img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 60% 52%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.75) 12%, #000 30%);
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.75) 12%, #000 30%);
+  inset: 8% 7% 6% 4%;
+  width: 89%;
+  height: 86%;
+  object-fit: contain;
+  object-position: 50% 50%;
+  z-index: 1;
+  filter: brightness(1.14) contrast(1.04) drop-shadow(0 44px 56px rgba(0, 0, 0, 0.6));
 }
 .feature-media figcaption {
   position: absolute;
@@ -794,13 +818,19 @@
   }
   .feature-media {
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 11;
     order: -1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: radial-gradient(60% 74% at 50% 50%, rgba(78, 58, 176, 0.5) 0%, rgba(40, 31, 92, 0.32) 40%, rgba(12, 12, 16, 0) 76%);
+  }
+  .feature-stage {
+    top: 50%;
+    width: 42%;
   }
   .feature-media img {
-    -webkit-mask-image: linear-gradient(0deg, transparent 0%, rgba(0, 0, 0, 0.8) 16%, #000 40%);
-    mask-image: linear-gradient(0deg, transparent 0%, rgba(0, 0, 0, 0.8) 16%, #000 40%);
-    object-position: 50% 46%;
+    inset: 9% 7%;
+    width: 86%;
+    height: 82%;
   }
 }
 

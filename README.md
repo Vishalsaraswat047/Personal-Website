@@ -29,7 +29,7 @@ css/base.css            Design tokens, type, header, footer, buttons, reveal mot
 css/site.css            Section layouts + responsive rules
 js/main.js              Header state, mobile menu, scroll spy, reveals
 fonts/                  Instrument Serif (display) + Inter variable — self-hosted
-assets/img/             portrait.webp / .png, openslash-ring.jpg, openslash-logo-light.png, og.jpg, favicon.svg
+assets/img/             portrait.webp / .png, openslash-ring-black.webp, openslash-logo-light.png, og.jpg, favicon.svg
 scripts/                Local dev server + asset preparation
 src/                    (reserved)
 vercel.json             Vercel headers / clean URLs
@@ -57,8 +57,9 @@ npm install            # only needed for the asset scripts (sharp)
 npm run dev            # http://localhost:4180
 ```
 
-Re-run `node scripts/prepare-assets.mjs` to regenerate the portrait crops, OpenSlash ring crop and OG image
-(it reads the source portrait from `C:/Users/Visha/Downloads/` and the OpenSlash render from the sibling project).
+Re-run `node scripts/prepare-assets.mjs` to regenerate the portrait crops and OG image (it reads the source
+portrait from `C:/Users/Visha/Downloads/`). `assets/img/openslash-ring-black.webp` is a transparent high-resolution
+render of the OpenSlash ring (graphite-black finish) taken directly from the OpenSlash 3D scene.
 
 ## Deploy to Vercel
 
